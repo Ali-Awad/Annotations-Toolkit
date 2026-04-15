@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "anno-utils"
+version = "0.1.0"
+description = "Annotation utilities for COCO/YOLO format conversion, manipulation, and visualization"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+    "pandas",
+    "opencv-python-headless",
+]
+
+[project.optional-dependencies]
+rle = ["pycocotools"]
+ultralytics = ["ultralytics"]
+all = ["pycocotools", "ultralytics"]
+
+[project.scripts]
+anno = "anno_utils.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+anno_utils = ["py.typed"]
